@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyAPIGW — 本地优先的 AI 与 GitHub API 安全网关</title>
+<meta name="description" content="MyAPIGW 是本地优先的安全网关：审计并治理每一次 LLM 与 GitHub API 调用。Lua 可编程策略、Secret 阻断、PII 可逆脱敏 —— 审计数据不出本机。">
+<link rel="canonical" href="https://myapigw.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://myapigw.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://myapigw.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://myapigw.github.io/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MyAPIGW — 本地优先的 AI 与 GitHub API 安全网关">
+<meta property="og:description" content="审计并治理每一次 LLM 与 GitHub API 调用。Lua 可编程策略，审计数据不出本机。">
+<meta property="og:url" content="https://myapigw.github.io/zh/">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.6}
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#e6edf3}
+.logo:hover{text-decoration:none}
+.logo img{width:28px;height:28px}
+nav a{margin-left:18px;color:#9da7b3}
+.hero{padding:72px 0 48px;text-align:center}
+.badge{display:inline-block;border:1px solid #2d333b;border-radius:999px;padding:4px 14px;font-size:13px;color:#9da7b3;margin-bottom:24px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.2;letter-spacing:-0.01em}
+.sub{max-width:640px;margin:20px auto 0;color:#9da7b3;font-size:17px}
+.cta{margin-top:32px}
+.btn{display:inline-block;background:#238636;color:#fff;padding:10px 22px;border-radius:8px;font-weight:600}
+.btn:hover{text-decoration:none;background:#2ea043}
+.btn.ghost{background:transparent;border:1px solid #2d333b;color:#e6edf3;margin-left:12px}
+section{padding:48px 0}
+h2{font-size:24px;margin-bottom:24px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid #2d333b;border-radius:12px;padding:24px;background:#0f141a}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:#9da7b3;font-size:14px}
+pre{background:#0f141a;border:1px solid #2d333b;border-radius:12px;padding:20px;overflow-x:auto;font-size:14px;color:#c9d1d9}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{max-width:640px;margin:0 auto;color:#9da7b3;font-size:15px;text-align:center}
+footer{border-top:1px solid #2d333b;padding:32px 0;color:#6e7681;font-size:13px;text-align:center}
+footer a{color:#6e7681;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/zh/"><img src="/favicon.svg" alt="MyAPIGW logo">MyAPIGW</a>
+  <nav>
+    <a href="https://github.com/myapigw/myapigw">GitHub</a>
+    <a href="/" hreflang="en">English</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <span class="badge">早期开发中 · 欢迎在 GitHub 关注</span>
+  <h1>本地优先的 AI 与 GitHub API<br>安全审计与策略网关</h1>
+  <p class="sub">MyAPIGW 架在你的代码与上游 API 之间，对每一次调用执行可编程安全策略 ——
+  Secret 阻断、PII 可逆脱敏、敏感代码改道本地模型；审计数据默认不出本机。</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/myapigw/myapigw">在 GitHub 上 Star</a>
+    <a class="btn ghost" href="https://github.com/myapigw">myapigw 组织</a>
+  </div>
+</div>
+
+<section>
+  <h2>三根支柱</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>本地零外泄</h3>
+      <p>数据面跑在 127.0.0.1。Prompt、上游密钥、审计日志都留在你的机器上 ——
+      或你自己的内网里。永远没有云端中转。</p>
+    </div>
+    <div class="card">
+      <h3>Lua 可编程策略</h3>
+      <p>沙盒化 Luau 引擎检查每一次请求：硬阻断泄露的 Secret、可逆脱敏 PII、
+      把敏感代码改道本地模型。策略以签名包热更新下发。</p>
+    </div>
+    <div class="card">
+      <h3>研发全链路审计</h3>
+      <p>每一次 LLM 与 GitHub API 调用都变成结构化审计事件，本地归档为压缩
+      Parquet —— 可直接用 DuckDB 或任何列式分析器查询。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>零配置启动</h2>
+  <pre><code>$ myapigw up
+# 本地 Broker 监听 127.0.0.1
+# 把 SDK 的 base URL 指向网关
+# 每一次调用都会被扫描、脱敏、改道并记账</code></pre>
+</section>
+
+<section>
+  <h2>Open-Core</h2>
+  <p class="note">单机网关免费且开源。Pro 版提供团队控制面：员工虚拟密钥、SSO、
+  按席位配额，以及集中编排、签名下发的策略包。</p>
+</section>
+
+<footer>
+  <p>© 2026 myapigw · 数据默认留在本地 ·
+  <a href="https://github.com/myapigw/myapigw">GitHub</a> ·
+  <a href="/sitemap.xml">Sitemap</a></p>
+</footer>
+</div>
+</body>
+</html>

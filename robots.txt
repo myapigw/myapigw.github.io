@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myapigw.github.io/sitemap.xml

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyAPIGW — Local-first AI &amp; GitHub API Security Gateway</title>
+<meta name="description" content="MyAPIGW is a local-first security gateway that audits and governs every LLM and GitHub API call. Programmable Lua policies, secret blocking, reversible PII redaction — audit data never leaves your machine.">
+<link rel="canonical" href="https://myapigw.github.io/">
+<link rel="alternate" hreflang="en" href="https://myapigw.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://myapigw.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://myapigw.github.io/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MyAPIGW — Local-first AI &amp; GitHub API Security Gateway">
+<meta property="og:description" content="Audit and govern every LLM and GitHub API call. Programmable Lua policies. Audit data never leaves your machine.">
+<meta property="og:url" content="https://myapigw.github.io/">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#0b0f14;color:#e6edf3;line-height:1.6}
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#e6edf3}
+.logo:hover{text-decoration:none}
+.logo img{width:28px;height:28px}
+nav a{margin-left:18px;color:#9da7b3}
+.hero{padding:72px 0 48px;text-align:center}
+.badge{display:inline-block;border:1px solid #2d333b;border-radius:999px;padding:4px 14px;font-size:13px;color:#9da7b3;margin-bottom:24px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;letter-spacing:-0.02em}
+.sub{max-width:640px;margin:20px auto 0;color:#9da7b3;font-size:17px}
+.cta{margin-top:32px}
+.btn{display:inline-block;background:#238636;color:#fff;padding:10px 22px;border-radius:8px;font-weight:600}
+.btn:hover{text-decoration:none;background:#2ea043}
+.btn.ghost{background:transparent;border:1px solid #2d333b;color:#e6edf3;margin-left:12px}
+section{padding:48px 0}
+h2{font-size:24px;margin-bottom:24px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid #2d333b;border-radius:12px;padding:24px;background:#0f141a}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:#9da7b3;font-size:14px}
+pre{background:#0f141a;border:1px solid #2d333b;border-radius:12px;padding:20px;overflow-x:auto;font-size:14px;color:#c9d1d9}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{max-width:640px;margin:0 auto;color:#9da7b3;font-size:15px;text-align:center}
+footer{border-top:1px solid #2d333b;padding:32px 0;color:#6e7681;font-size:13px;text-align:center}
+footer a{color:#6e7681;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/"><img src="/favicon.svg" alt="MyAPIGW logo">MyAPIGW</a>
+  <nav>
+    <a href="https://github.com/myapigw/myapigw">GitHub</a>
+    <a href="/zh/" hreflang="zh-CN">中文</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <span class="badge">Early development · Follow along on GitHub</span>
+  <h1>The local-first security gateway<br>for AI &amp; GitHub APIs</h1>
+  <p class="sub">MyAPIGW sits between your code and upstream APIs, enforcing programmable
+  policies on every call — secret blocking, reversible PII redaction, model routing —
+  while audit data never leaves your machine.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/myapigw/myapigw">Star on GitHub</a>
+    <a class="btn ghost" href="https://github.com/myapigw">myapigw org</a>
+  </div>
+</div>
+
+<section>
+  <h2>Three pillars</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Local-first, zero exfiltration</h3>
+      <p>The data plane runs on 127.0.0.1. Prompts, upstream keys and audit logs stay on
+      your machine — or inside your own network. No cloud relay, ever.</p>
+    </div>
+    <div class="card">
+      <h3>Programmable policies in Lua</h3>
+      <p>A sandboxed Luau engine inspects every request: block leaked secrets, mask PII
+      reversibly, reroute sensitive code to local models. Policies hot-reload as signed
+      packs.</p>
+    </div>
+    <div class="card">
+      <h3>Full-chain audit</h3>
+      <p>Every LLM and GitHub API call becomes a structured audit event, archived locally
+      as compressed Parquet — ready for DuckDB, or any columnar analyzer.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Zero-config start</h2>
+  <pre><code>$ myapigw up
+# local broker listening on 127.0.0.1
+# point your SDK base URL at the gateway
+# every call is scanned, redacted, routed and audited</code></pre>
+</section>
+
+<section>
+  <h2>Open core</h2>
+  <p class="note">The single-machine gateway is free and open source. Pro adds a team
+  control plane: virtual keys, SSO, per-seat quotas, and centrally managed,
+  signed policy distribution.</p>
+</section>
+
+<footer>
+  <p>© 2026 myapigw · Data stays local by design ·
+  <a href="https://github.com/myapigw/myapigw">GitHub</a> ·
+  <a href="/sitemap.xml">Sitemap</a></p>
+</footer>
+</div>
+</body>
+</html>
